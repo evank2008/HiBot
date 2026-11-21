@@ -3,23 +3,27 @@ package features;
 import java.util.HashMap;
 
 import net.dv8tion.jda.api.EmbedBuilder;
+import net.dv8tion.jda.api.entities.Member;
+import net.dv8tion.jda.api.entities.channel.unions.MessageChannelUnion;
 import net.dv8tion.jda.api.events.message.MessageReceivedEvent;
 
 public class MoneyTracker {
 
-	
+	//TODO figure out cooldown
 	//feature list:
 	/*
 	 * convert number from 0-31 to hi
 	 * Hiiii
 	 * forwards binary, hIiii = 01000
 	 * store a txt file with users and balances
+	 * string is user id as obtained via event.getauthor().getid()
 	 * keep in memory
 	 */
 	public static HashMap<String, UserData> balances = new HashMap<String, UserData>();
 	
 	public void earn(MessageReceivedEvent event, int amount) {
 		String id = event.getAuthor().getId();
+		
 		if(balances.containsKey(id)) {
 			//check if cooldown is up
 			if(isOnCooldown(id)) {
@@ -43,6 +47,13 @@ public class MoneyTracker {
 			return false;
 		}
 		balances.put(id, new UserData(balances.getOrDefault(id, new UserData(0)).balance+amount));
+		return true;
+	}
+	public boolean subtractMoney(String id, int amount) {
+		if(balances.getOrDefault(id, new UserData(0)).balance-amount<0) {
+			return false;
+		}
+		balances.get(id).balance-=amount;
 		return true;
 	}
 	
@@ -71,7 +82,6 @@ public class MoneyTracker {
 		}
 		return num;
 	}
-	
 }
 class UserData {
 	int balance;
