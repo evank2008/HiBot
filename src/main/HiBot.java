@@ -6,6 +6,8 @@ import features.*;
 import net.dv8tion.jda.api.JDA;
 import net.dv8tion.jda.api.JDABuilder;
 import net.dv8tion.jda.api.requests.GatewayIntent;
+import net.dv8tion.jda.api.utils.ChunkingFilter;
+import net.dv8tion.jda.api.utils.MemberCachePolicy;
 
 public class HiBot {
 
@@ -26,6 +28,8 @@ public class HiBot {
 	}
 	public HiBot() {
 		jda = JDABuilder.createDefault(BOT_TOKEN).enableIntents(EnumSet.allOf(GatewayIntent.class))
+				.setMemberCachePolicy(MemberCachePolicy.ALL)
+			    .setChunkingFilter(ChunkingFilter.ALL)
 				.build();
 		
 		cp = new ControlPanel();

@@ -19,16 +19,17 @@ public class MoneyTracker {
 	 * string is user id as obtained via event.getauthor().getid()
 	 * keep in memory
 	 */
-	public static HashMap<String, UserData> balances = new HashMap<String, UserData>();
+	private static HashMap<String, UserData> balances = new HashMap<String, UserData>();
 	
-	public void earn(MessageReceivedEvent event, int amount) {
+	public static void earn(MessageReceivedEvent event, int amount) {
 		String id = event.getAuthor().getId();
-		
+		//earn if no cooldown, otherwise show balance
+		//yeah its weird. deal wid it
 		if(balances.containsKey(id)) {
 			//check if cooldown is up
 			if(isOnCooldown(id)) {
 				event.getChannel().sendMessageEmbeds(new EmbedBuilder().setTitle(event.getMember().getEffectiveName()+" money")
-						.setDescription("Balance: "+numToHi(balances.get(id).balance)).setFooter("⏰ Earning is on cooldown until tomorrow").build()).queue();
+						.setDescription("Balance: `"+numToHi(balances.get(id).balance)+"`/31").setFooter("⏰ Earning is on cooldown until tomorrow").build()).queue();
 				return;
 			}  
 		}	//add 1 if present, if not put 1
@@ -39,25 +40,30 @@ public class MoneyTracker {
 			event.getChannel().sendMessage("❌ Can't exceed 31 money, transaction failure ❌").queue();
 			}
 			event.getChannel().sendMessageEmbeds(new EmbedBuilder().setTitle(event.getMember().getEffectiveName()+" Money")
-					.setDescription("Balance: "+numToHi(balances.get(id).balance)).build()).queue();
+					.setDescription("Balance: `"+numToHi(balances.get(id).balance)+"`/31").build()).queue();
 			
 		}
-	public boolean addMoney(String id, int amount) {
-		if(balances.getOrDefault(id, new UserData(0)).balance+amount>31) {
+	public static int getBalance(String id) {
+		return balances.getOrDefault(id, new UserData(0)).balance;
+	}
+	public static boolean addMoney(String id, int amount) {
+		if(getBalance(id)+amount>31) {
 			return false;
 		}
-		balances.put(id, new UserData(balances.getOrDefault(id, new UserData(0)).balance+amount));
+		if(amount==0) return true;
+		balances.put(id, new UserData(getBalance(id)+amount));
 		return true;
 	}
-	public boolean subtractMoney(String id, int amount) {
-		if(balances.getOrDefault(id, new UserData(0)).balance-amount<0) {
+	public static boolean subtractMoney(String id, int amount) {
+		if(getBalance(id)-amount<0) {
 			return false;
 		}
+		if(amount==0) return true;
 		balances.get(id).balance-=amount;
 		return true;
 	}
 	
-	boolean isOnCooldown(String id) {
+	static boolean isOnCooldown(String id) {
 		return false; //TODO this
 	}
 	static String numToHi(int numi) {
