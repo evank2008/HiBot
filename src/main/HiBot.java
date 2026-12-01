@@ -19,7 +19,8 @@ public class HiBot {
 			new KysFeature(),
 			new RevealFeature(),
 			new MoneyFeature(),
-			new PayFeature()
+			new PayFeature(),
+			new TimeoutFeature()
 	};
 	ControlPanel cp;
 	public static final String BOT_TOKEN=System.getenv("HI_BOT_TOKEN");

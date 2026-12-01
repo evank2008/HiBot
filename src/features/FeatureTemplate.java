@@ -13,7 +13,11 @@ public class FeatureTemplate extends Feature{
 	public void onMessageReceived(MessageReceivedEvent event) {
         if (event.getAuthor().isBot()) return;
         if(event.getMessage().getContentStripped().toLowerCase().startsWith((usePrefix?"hi ":"")+command)) {
-			String args = event.getMessage().getContentStripped().substring(command.length()+1+(usePrefix?3:0));
+			String arguments = event.getMessage().getContentStripped().substring(command.length()+(usePrefix?3:0));
+			String[] args;
+			if(!arguments.isBlank()) {
+				args = arguments.substring(1).split(" ");
+			}
 					}
 	}
 

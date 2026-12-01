@@ -19,6 +19,13 @@ String command="kys";
         	System.out.println("hi killer");
                  event.getChannel().sendMessage("bye").queue();
                  ControlPanel.quitButton.doClick();
+                 try {
+					Thread.sleep(1000);
+				} catch (InterruptedException e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+				}
+                 System.exit(0);
                  return;
         }});
         //contains hi and kys but no role detected
